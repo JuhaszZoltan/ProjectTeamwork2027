@@ -1,0 +1,9 @@
+*.sh text eol=lf
+*.md text eol=lf
+
+# A GitHub forráscsomagjából kimarad a jegyzet forrása és a PDF-készítés
+/project-teamwork-notes.md export-ignore
+/tools export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/img export-ignore

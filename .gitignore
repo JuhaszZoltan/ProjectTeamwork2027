@@ -1,0 +1,10 @@
+# A PDF a .md fájlból készül (sh tools/build.sh), nem verziózzuk
+project-teamwork-notes.pdf
+*.tmp.md
+*.tmp.html
+release/
+node_modules/
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store
