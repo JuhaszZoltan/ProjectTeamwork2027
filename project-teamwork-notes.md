@@ -393,15 +393,19 @@ CREATE TABLE items (
 );
 CREATE TABLE loans (
   id             INTEGER PRIMARY KEY,
-  item_id        INTEGER NOT NULL REFERENCES items(id),
-  student_id     INTEGER NOT NULL REFERENCES students(id),
+  item_id        INTEGER NOT NULL,
+  student_id     INTEGER NOT NULL,
   loaned_on      DATE NOT NULL,
   due_on         DATE NOT NULL,
-  returned_on    DATE
+  returned_on    DATE,
+  FOREIGN KEY (item_id) REFERENCES items(id),
+  FOREIGN KEY (student_id) REFERENCES students(id)
 );
 ```
 
-A fenti alak SQLite-hoz készült, ott az `id` magától kap sorszámot. MariaDB-ben ehhez `INT AUTO_INCREMENT PRIMARY KEY`, SQL Serveren `INT IDENTITY(1,1) PRIMARY KEY` kell.
+A fenti alak SQLite-hoz készült, ott az `id` magától kap sorszámot. MySQL-ben és MariaDB-ben ehhez `INT AUTO_INCREMENT PRIMARY KEY`, SQL Serveren `INT IDENTITY(1,1) PRIMARY KEY` kell. SQL Serveren a szöveg oszlopa `NVARCHAR` legyen, a beírt érték elé pedig `N` kerüljön (`N'Szőke'`), különben az ő és az ű elveszti az ékezetét.
+
+> **Tipikus hiba**: az idegen kulcs az oszlop mellé kerül (`item_id INTEGER REFERENCES items(id)`). A MySQL 8 és a XAMPP régebbi MariaDB-je ezt hibaüzenet nélkül kihagyja: a tábla létrejön, de semmi nem védi, és a diagramon sincs kapcsolat. A tábla végére írt `FOREIGN KEY` mindenhol működik.
 
 A K5 szabályát ez a terv még nem kényszeríti ki: azt a szerver ellenőrzi, mielőtt új kölcsönzést ment. Ezt is írjátok a terv mellé, különben mindenki azt hiszi, hogy a másik réteg vigyáz rá.
 
@@ -697,7 +701,7 @@ Két perc volt, és a terv megváltozott. Erre való. Ha hetente csak kétszer d
 
 A vízszintes szakasz a 4. és az 5. nap között az elakadás. Az ábra nem azt mondja meg, ki a hibás, hanem azt, hogy **beszélni kell**. Ha a vonal napokig nem mozdul, valamelyik feladat túl nagy, vagy valaki egyedül küzd vele.
 
-**Bemutató.** A review **nem vetítés**, hanem kipróbálás: a testnevelő kezébe adják a telefont, és nem szólnak bele. Fél perc múlva megkérdezi, miért kell kiválasztania az osztályt, ha a diák nevét már beírta. Ebből új tétel lesz a Product Backlogban, és Anna a harmadik helyre sorolja.
+**Bemutató.** A review **nem vetítés**, hanem kipróbálás: a testnevelő kezébe adják a telefont, és nem szólnak bele. Fél perc múlva megkérdezi, miért kell külön kiválasztania az osztályt, ha a diák nevét már beírta. Az osztály két azonos nevű diák miatt kell, külön választó viszont nem: elég, ha a névlista kiírja („Minta Petra, 10.B”). Ebből új tétel lesz a Product Backlogban, és Anna a harmadik helyre sorolja.
 
 **Visszatekintés.** Mi ment jól? Mi nem? Mi az az **egy** dolog, amit a következő sprintben másképp csinálunk?
 
@@ -714,7 +718,7 @@ A **sebesség** (velocity) az, hány pontnyi tétel lett **teljesen kész** egy 
 | 1. | 8 | 8 |
 | 2. | 11 | 8 (a visszavétel és a bejelentkezés; a késések kiszűrése nem lett kész) |
 
-A listán 27 pont volt, ebből 16 kész, 11 van hátra. (Az osztályválasztó elhagyása apróság volt, nem kapott pontot.) Sprintenként 8 ponttal ez 11 : 8, vagyis **két további sprint**. Ha csak egy fér bele, a Product Owner most dönthet arról, melyik 8 pontnyi készüljön el, és nem az utolsó héten.
+A listán 27 pont volt, ebből 16 kész, 11 van hátra. (Az osztályválasztó kiváltása apróság volt, nem kapott pontot.) Sprintenként 8 ponttal ez 11 : 8, vagyis **két további sprint**. Ha csak egy fér bele, a Product Owner most dönthet arról, melyik 8 pontnyi készüljön el, és nem az utolsó héten.
 
 > **Tipikus hiba:** a sebességből teljesítménymérés lesz. Ha a csapatot azért dicsérik, mert „12 pontot csinált”, a következő héten minden feladat nagyobb pontot kap, a munka pedig ugyanannyi marad. A sebesség a **saját** előrejelzésetekhez kell. Két csapat sebességét összehasonlítani értelmetlen: más a mércéjük.
 

@@ -2,7 +2,7 @@
 
 Jegyzet két-három fős diákcsapatoknak, akik órai projektet vagy vizsgaremeket készítenek: hogyan lesz az ötletből terv, a tervből működő program, és hogyan dolgoztok közben együtt. Részletesen szól a vízesés modellről, a Scrumról, a Kanbanról és a hibrid megoldásokról, egyetlen végigvitt példán.
 
-**Verzió:** [0.12.0](https://github.com/JuhaszZoltan/ProjectTeamwork2027/releases/tag/v0.12.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.12.1](https://github.com/JuhaszZoltan/ProjectTeamwork2027/releases/tag/v0.12.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/ProjectTeamwork2027/releases/latest (PDF)
 
